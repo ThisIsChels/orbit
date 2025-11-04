@@ -1,13 +1,13 @@
 {
-  "originHash" : "7602035a99ba50b0768fdb54492bc840854fc6043368857eda2ecc56e6f9cc1a",
+  "originHash" : "c421a2b04bac121199efe7ac740a39f67de904f3a6d3a7ed2cf8fb90152c2788",
   "pins" : [
     {
-      "identity" : "calendarkit",
+      "identity" : "kvkcalendar",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/richardtop/CalendarKit.git",
+      "location" : "https://github.com/kvyatkovskys/KVKCalendar",
       "state" : {
-        "revision" : "89e02a1472e9ad815ae72b62fd15430144fd1c4c",
-        "version" : "1.1.11"
+        "revision" : "330086ba06c747c8ad15d332ef1094e91398af10",
+        "version" : "0.6.30"
       }
     }
   ],

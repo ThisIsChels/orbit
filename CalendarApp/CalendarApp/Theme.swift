@@ -1,0 +1,54 @@
+//
+//  Theme.swift
+//  CalendarApp
+//
+//  Created by Chelsey LaPointe on 11/4/25.
+//
+
+import SwiftUI
+
+extension Color {
+    static let appBackground = Color(hex: "#383838") // deep grey
+    static let appText = Color(hex: "#DBD8D3") // light beige
+}
+
+// Helper initializer to use hex codes easily
+extension Color {
+    init(hex: String) {
+        let scanner = Scanner(string: hex)
+        _ = scanner.scanString("#")
+
+        var rgb: UInt64 = 0
+        scanner.scanHexInt64(&rgb)
+
+        let r = Double((rgb >> 16) & 0xFF) / 255.0
+        let g = Double((rgb >> 8) & 0xFF) / 255.0
+        let b = Double(rgb & 0xFF) / 255.0
+
+        self.init(red: r, green: g, blue: b)
+    }
+}
+
+// MARK: - Global App Theme
+/// A ViewModifier that applies Orbit's default foreground (text/icon) and background colors.
+struct AppTheme: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            // Default text & SF Symbols color
+            .foregroundStyle(Color.appText)
+            // Accent/tint for buttons, toggles, TabView icons, etc.
+            .tint(Color.appText)
+            // App background (use ignoresSafeArea at the root container)
+            .background(Color.appBackground)
+    }
+}
+
+extension View {
+    /// Apply Orbit's default colors everywhere in a subtree.
+    func applyAppTheme() -> some View { modifier(AppTheme()) }
+
+    /// Convenience to set the app background to screen edges.
+    func appBackgroundToEdges() -> some View {
+        self.background(Color.appBackground).ignoresSafeArea()
+    }
+}

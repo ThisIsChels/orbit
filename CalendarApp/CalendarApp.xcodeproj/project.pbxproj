@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		73EE83F62EB10E4500FC373E /* CalendarKit in Frameworks */ = {isa = PBXBuildFile; productRef = 73EE83F52EB10E4500FC373E /* CalendarKit */; };
+		2A33AA3A2EB90D63006C6201 /* KVKCalendar in Frameworks */ = {isa = PBXBuildFile; productRef = 2A33AA392EB90D63006C6201 /* KVKCalendar */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,7 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				73EE83F62EB10E4500FC373E /* CalendarKit in Frameworks */,
+				2A33AA3A2EB90D63006C6201 /* KVKCalendar in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,7 +83,7 @@
 			);
 			name = CalendarApp;
 			packageProductDependencies = (
-				73EE83F52EB10E4500FC373E /* CalendarKit */,
+				2A33AA392EB90D63006C6201 /* KVKCalendar */,
 			);
 			productName = CalendarApp;
 			productReference = 73EE83CF2EB108C800FC373E /* CalendarApp.app */;
@@ -114,7 +114,7 @@
 			mainGroup = 73EE83C62EB108C800FC373E;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				73EE83F42EB10E4500FC373E /* XCRemoteSwiftPackageReference "CalendarKit" */,
+				2A33AA382EB90D63006C6201 /* XCRemoteSwiftPackageReference "KVKCalendar" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 73EE83D02EB108C800FC373E /* Products */;
@@ -169,12 +169,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.codeWithHamze.CalendarApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -200,12 +204,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.codeWithHamze.CalendarApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -354,21 +362,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		73EE83F42EB10E4500FC373E /* XCRemoteSwiftPackageReference "CalendarKit" */ = {
+		2A33AA382EB90D63006C6201 /* XCRemoteSwiftPackageReference "KVKCalendar" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/richardtop/CalendarKit.git";
+			repositoryURL = "https://github.com/kvyatkovskys/KVKCalendar";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.11;
+				minimumVersion = 0.6.30;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		73EE83F52EB10E4500FC373E /* CalendarKit */ = {
+		2A33AA392EB90D63006C6201 /* KVKCalendar */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73EE83F42EB10E4500FC373E /* XCRemoteSwiftPackageReference "CalendarKit" */;
-			productName = CalendarKit;
+			package = 2A33AA382EB90D63006C6201 /* XCRemoteSwiftPackageReference "KVKCalendar" */;
+			productName = KVKCalendar;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
