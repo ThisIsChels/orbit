@@ -8,14 +8,13 @@
 import SwiftUI
 
 @main
-struct CalendarApp: App {
+struct CalendarAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .preferredColorScheme(ColorScheme.dark)
-                .tint(.appText)
-                .environment(\.colorScheme, .dark)
-                .background(Color.appBackground)
+            ContentView()              // or HomeView / TabView
+                .applyAppTheme()       // ← sets text/icons + background defaults
+                .appBackgroundToEdges()// ← extends background under safe areas
+                .preferredColorScheme(.dark) // optional if you want dark UI
         }
     }
 }
