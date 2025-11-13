@@ -8,28 +8,25 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab: Int = 0
     var body: some View {
         NavigationStack {
-            TabView {
-                HomeView()
-                    .tabItem {
-                        Image(systemName: "circle")
-                    }
-                
-                CalendarView()
-                    .tabItem {
-                        Image(systemName: "calendar")
-                    }
-                
-                ToDoView()
-                    .tabItem {
-                        Image(systemName: "checklist")
-                    }
-                
-                SettingsView()
-                    .tabItem {
-                        Image(systemName: "gearshape")
-                    }
+            VStack {
+                Spacer()
+                switch selectedTab {
+                case 0:
+                    HomeView()
+                case 1:
+                    CalendarView()
+                case 2:
+                    ToDoView()
+                case 3:
+                    SettingsView()
+                default: HomeView()
+                }
+                Spacer()
+                CustomTabBar(selectedTab: $selectedTab)
+                    .padding(.bottom, 20)
             }
         }
     }

@@ -8,8 +8,9 @@
 import SwiftUI
 
 extension Color {
-    static let appBackground = Color(hex: "#383838") // deep grey
-    static let appText = Color(hex: "#DBD8D3") // light beige
+    static let spaceGray = Color(hex: "#383838") // deep grey
+    static let deepSpaceGray = Color(hex: "#1D1D1D")
+    static let moonBeige = Color(hex: "#DBD8D3") // light beige
 }
 
 // Helper initializer to use hex codes easily
@@ -35,11 +36,11 @@ struct AppTheme: ViewModifier {
     func body(content: Content) -> some View {
         content
             // Default text & SF Symbols color
-            .foregroundStyle(Color.appText)
+            .foregroundStyle(Color.moonBeige)
             // Accent/tint for buttons, toggles, TabView icons, etc.
-            .tint(Color.appText)
+            .tint(Color.moonBeige)
             // App background (use ignoresSafeArea at the root container)
-            .background(Color.appBackground)
+            .background(Color.spaceGray)
     }
 }
 
@@ -49,6 +50,6 @@ extension View {
 
     /// Convenience to set the app background to screen edges.
     func appBackgroundToEdges() -> some View {
-        self.background(Color.appBackground).ignoresSafeArea()
+        self.background(Color.spaceGray).ignoresSafeArea()
     }
 }
