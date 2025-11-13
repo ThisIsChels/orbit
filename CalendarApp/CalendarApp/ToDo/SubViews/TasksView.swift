@@ -21,7 +21,7 @@ struct TasksView: View {
                 Button(action: addTask) {
                     Image(systemName: "plus.circle.fill")
                         .font(.title2)
-                        .foregroundColor(.appText)
+                        .foregroundColor(.white)
                 }
             }
             .padding(.horizontal)
@@ -31,9 +31,9 @@ struct TasksView: View {
                 ForEach(tasks, id: \.self) { task in
                     HStack {
                         Image(systemName: "circle")
-                            .foregroundColor(.appText)
+                            .foregroundColor(.white)
                         Text(task)
-                            .foregroundColor(.appText)
+                            .foregroundColor(.white)
                         Spacer()
                     }
                     .padding(.vertical, 4)
