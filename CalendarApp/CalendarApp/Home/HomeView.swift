@@ -12,7 +12,7 @@ struct HomeView: View {
         VStack(spacing: 20) {
             
             ZStack {
-                Color(.darkGray)
+                Color(Color.spaceGray)
                     .ignoresSafeArea()
                 
                 // Center circle: Events

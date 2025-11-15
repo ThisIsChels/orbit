@@ -76,36 +76,24 @@ struct CustomTabBar: View {
                 if newButtonExpanded {
                     NavigationLink(destination: NewItemView()) {
                         Text("New Item")
-                            .font(.system(size: 20))
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(Capsule().fill(Color.moonBeige))
-                            .foregroundColor(.black)
                     }
+                    .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -180)
                     .transition(.move(edge: .bottom))
                     .padding(.trailing, -10)
                     
                     NavigationLink(destination: NovaView()) {
                         Text("Nova")
-                            .font(.system(size: 20))
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(Capsule().fill(Color.moonBeige))
-                            .foregroundColor(.black)
                     }
+                    .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -130)
                     .transition(.move(edge: .bottom))
                     .padding(.trailing, -45)
                     
                     NavigationLink(destination: UploadView()) {
                         Text("Upload")
-                            .font(.system(size: 20))
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(Capsule().fill(Color.moonBeige))
-                            .foregroundColor(.black)
                     }
+                    .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -80)
                     .transition(.move(edge: .bottom))
                     .padding(.trailing, -27)
