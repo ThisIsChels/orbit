@@ -12,6 +12,9 @@ struct CustomTabBar: View {
     @Binding var selectedTab: Int
     @Namespace private var tabAnimation
     @State private var newButtonExpanded = false
+    @State private var showingNewItemSheet = false
+    @State private var showingNovaSheet = false
+    @State private var showingUploadSheet = false
     
     let icons = ["circle", "calendar", "list.bullet", "gearshape"]
     
@@ -74,7 +77,9 @@ struct CustomTabBar: View {
             /// NEW MENU STACK
             ZStack {
                 if newButtonExpanded {
-                    NavigationLink(destination: NewItemView()) {
+                    Button(action: {
+                        showingNewItemSheet = true
+                    }) {
                         Text("New Item")
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
@@ -82,7 +87,9 @@ struct CustomTabBar: View {
                     .transition(.move(edge: .bottom))
                     .padding(.trailing, -10)
                     
-                    NavigationLink(destination: NovaView()) {
+                    Button(action: {
+                        showingNovaSheet = true
+                    }) {
                         Text("Nova")
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
@@ -90,7 +97,9 @@ struct CustomTabBar: View {
                     .transition(.move(edge: .bottom))
                     .padding(.trailing, -45)
                     
-                    NavigationLink(destination: UploadView()) {
+                    Button(action: {
+                        showingUploadSheet = true
+                    }) {
                         Text("Upload")
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
@@ -99,6 +108,18 @@ struct CustomTabBar: View {
                     .padding(.trailing, -27)
                 }
             }
+        }
+        .sheet(isPresented: $showingNewItemSheet) {
+            NewItemView()
+                .presentationDetents([.large])
+        }
+        .sheet(isPresented: $showingNovaSheet) {
+            NovaView()
+                .presentationDetents([.large])
+        }
+        .sheet(isPresented: $showingUploadSheet) {
+            UploadView()
+                .presentationDetents([.large])
         }
         .onChange(of: selectedTab) { newTab, _ in
             newButtonExpanded = false

@@ -39,7 +39,7 @@ struct EventCardView: View {
         case .allDay:
             return Color(Color.spaceGray)
         case .current:
-            return Color(Color.deepSpaceGray)
+            return Color(Color.semiDeepSpaceGray)
         }
     }
     
@@ -127,7 +127,7 @@ struct EventCardView: View {
                         .stroke(
                             style: (style == .allDay
                                 ? StrokeStyle(lineWidth: 1, dash: [13])
-                                : StrokeStyle(lineWidth: 1))
+                                : StrokeStyle(lineWidth: 0))
                         )
                         .foregroundColor(.black)
                 } else {
