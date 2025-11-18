@@ -12,7 +12,7 @@ struct HomeView: View {
         VStack(spacing: 20) {
             
             ZStack {
-                Color(.darkGray)
+                Color(Color.spaceGray)
                     .ignoresSafeArea()
                 
                 // Center circle: Events
@@ -100,42 +100,56 @@ struct HomeView: View {
             .frame(height: 340)
             
             // ======== EVENT LIST SECTION =========
-            VStack(spacing: 12) {
-                
-                // Mom’s Birthday
-                HStack {
-                    Circle()
-                        .fill(Color.pink)
-                        .frame(width: 12, height: 12)
-                    Text("Mom’s Birthday")
-                        .foregroundColor(.white)
-                        .font(.body)
-                    Spacer()
-                    Text("all-day")
-                        .foregroundColor(.white.opacity(0.8))
-                        .font(.caption)
+            ScrollView {
+                VStack(spacing: 12) {
+                    EventCardView(
+                        style: .allDay,
+                        categoryColor: .pink,
+                        title: "Mom's Birthday",
+                        startTime: nil,
+                        endTime: nil
+                    )
+                    
+                    EventCardView(
+                        style: .allDay,
+                        categoryColor: .purple,
+                        title: "Meeting",
+                        startTime: "1:30 PM",
+                        endTime: "2:30 PM",
+                        location: "Caribou Coffee, Eagan",
+                        notes: "Follow up on the project report."
+                    )
+                    
+                    EventCardView(
+                        style: .current,
+                        categoryColor: .yellow,
+                        title: "Meeting",
+                        startTime: "1:30 PM",
+                        endTime: "2:30 PM",
+                        notes: "Follow up on the project report."
+                    )
+                    
+                    EventCardView(
+                        style: .normal,
+                        categoryColor: .green,
+                        title: "Dentist Appointment",
+                        startTime: "4:00 PM",
+                        endTime: "5:00 PM",
+                        location: "Park Dental, Eagan",
+                    )
+                    
+                    EventCardView(
+                        style: .normal,
+                        categoryColor: .moonBeige,
+                        title: "Generic Event",
+                        startTime: nil,
+                        endTime: nil
+                    )
+                    
                 }
-                .padding()
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .stroke(style: StrokeStyle(lineWidth: 1, dash: [6]))
-                        .foregroundColor(.white.opacity(0.3))
-                )
-                
-                // Meeting
-                EventCard(color: .yellow, title: "Meeting", start: "1:30 PM", end: "2:30 PM", location: "Caribou Coffee, Eagan", details: "Discussing designs.")
-                
-                // Dentist
-                EventCard(color: .green, title: "Dentist Appointment", start: "4:00 PM", end: "5:00 PM", location: "Park Dental, Eagan", details: nil)
-                
-                // Stranger Things
-                EventCard(color: .blue, title: "Stranger Things S5 Release", start: "9:00 PM", end: nil, location: nil, details: nil)
-                
             }
-            .padding(.horizontal)
-            .padding(.bottom, 40)
         }
-        .background(Color(.darkGray))
+        .background(Color.spaceGray)
     }
 }
 

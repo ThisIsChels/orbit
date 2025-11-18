@@ -8,50 +8,39 @@
 import SwiftUI
 
 struct TasksView: View {
-    @State private var tasks: [String] = ["Buy groceries", "Finish report", "Call dentist"]
-    @State private var newTask = ""
     
     var body: some View {
+        
+        // Categories filter
         VStack {
-            // Add new task
-            HStack {
-                TextField("Add a new task...", text: $newTask)
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-                
-                Button(action: addTask) {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.title2)
-                        .foregroundColor(.white)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    Button("All") {}
+                        .buttonStyle(PillButtonStyle(color: Color.moonBeige))
+                    Button("Category") {}
+                        .buttonStyle(PillButtonStyle(color: Color.orange))
+                    Button("Category") {}
+                        .buttonStyle(PillButtonStyle(color: Color.blue))
+                    Button("Category") {}
+                        .buttonStyle(PillButtonStyle(color: Color.pink))
+                    Button("Category") {}
+                        .buttonStyle(PillButtonStyle(color: Color.purple))
                 }
+                .padding(.horizontal)
             }
-            .padding(.horizontal)
             
-            // Tasks list
-            List {
-                ForEach(tasks, id: \.self) { task in
-                    HStack {
-                        Image(systemName: "circle")
-                            .foregroundColor(.white)
-                        Text(task)
-                            .foregroundColor(.white)
-                        Spacer()
-                    }
-                    .padding(.vertical, 4)
+            // List of tasks
+            ScrollView {
+                VStack(spacing: 10) {
+                    Text("Task 1")
+                    Text("Task 2")
+                    Text("Task 3")
                 }
-                .onDelete(perform: deleteTask)
             }
-            .listStyle(PlainListStyle())
+            .foregroundColor(Color.moonBeige)
+            .padding()
         }
-    }
-    
-    private func addTask() {
-        guard !newTask.isEmpty else { return }
-        tasks.append(newTask)
-        newTask = ""
-    }
-    
-    private func deleteTask(at offsets: IndexSet) {
-        tasks.remove(atOffsets: offsets)
+        .background(Color.spaceGray.ignoresSafeArea())
     }
 }
 

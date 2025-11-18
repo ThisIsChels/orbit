@@ -9,6 +9,7 @@ import SwiftUI
 
 extension Color {
     static let spaceGray = Color(hex: "#383838") // deep grey
+    static let semiDeepSpaceGray = Color(hex: "#2A2A2A")
     static let deepSpaceGray = Color(hex: "#1D1D1D")
     static let moonBeige = Color(hex: "#DBD8D3") // light beige
 }
