@@ -80,7 +80,10 @@ struct CustomTabBar: View {
                     Button(action: {
                         showingNewItemSheet = true
                     }) {
-                        Text("New Item")
+                        HStack {
+                            Image(systemName: "plus")
+                            Text("New Item")
+                        }
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -180)
@@ -90,7 +93,10 @@ struct CustomTabBar: View {
                     Button(action: {
                         showingNovaSheet = true
                     }) {
-                        Text("Nova")
+                        HStack {
+                            Image(systemName: "face.smiling")
+                            Text("Nova")
+                        }
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -130)
@@ -100,7 +106,10 @@ struct CustomTabBar: View {
                     Button(action: {
                         showingUploadSheet = true
                     }) {
-                        Text("Upload")
+                        HStack {
+                            Image(systemName: "arrow.up.document")
+                            Text("Upload")
+                        }
                     }
                     .buttonStyle(PillButtonStyle(color: Color.moonBeige))
                     .offset(x: 0, y: -80)

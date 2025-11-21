@@ -145,78 +145,78 @@ struct EventCardView: View {
     }
 }
 
-#Preview {
-    VStack(spacing: 10) {
-        
-        EventCardView(
-            style: .allDay,
-            categoryColor: .pink,
-            title: "Mom's Birthday",
-            startTime: nil,
-            endTime: nil
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .allDay,
-            categoryColor: .purple,
-            title: "Meeting",
-            startTime: "1:30 PM",
-            endTime: "2:30 PM",
-            location: "Caribou Coffee, Eagan",
-            notes: "Follow up on the project report."
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .current,
-            categoryColor: .blue,
-            title: "Meeting",
-            startTime: "1:30 PM",
-            endTime: "2:30 PM",
-            location: "Caribou Coffee, Eagan",
-            notes: "Follow up on the project report."
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .current,
-            categoryColor: .yellow,
-            title: "Meeting",
-            startTime: "1:30 PM",
-            endTime: "2:30 PM",
-            notes: "Follow up on the project report."
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .normal,
-            categoryColor: .green,
-            title: "Dentist Appointment",
-            startTime: "4:00 PM",
-            endTime: "5:00 PM",
-            location: "Park Dental, Eagan",
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .normal,
-            categoryColor: .moonBeige,
-            title: "Generic Event",
-            startTime: "12:00 PM",
-            endTime: nil
-        )
-        .padding(.horizontal)
-        
-        EventCardView(
-            style: .normal,
-            categoryColor: .moonBeige,
-            title: "Generic Event",
-            startTime: nil,
-            endTime: nil
-        )
-        .padding(.horizontal)
-    }
-    .padding()
-    .background(Color.spaceGray)
- }
+//#Preview {
+//    VStack(spacing: 10) {
+//        
+//        EventCardView(
+//            style: .allDay,
+//            categoryColor: .pink,
+//            title: "Mom's Birthday",
+//            startTime: nil,
+//            endTime: nil
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .allDay,
+//            categoryColor: .purple,
+//            title: "Meeting",
+//            startTime: "1:30 PM",
+//            endTime: "2:30 PM",
+//            location: "Caribou Coffee, Eagan",
+//            notes: "Follow up on the project report."
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .current,
+//            categoryColor: .blue,
+//            title: "Meeting",
+//            startTime: "1:30 PM",
+//            endTime: "2:30 PM",
+//            location: "Caribou Coffee, Eagan",
+//            notes: "Follow up on the project report."
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .current,
+//            categoryColor: .yellow,
+//            title: "Meeting",
+//            startTime: "1:30 PM",
+//            endTime: "2:30 PM",
+//            notes: "Follow up on the project report."
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .normal,
+//            categoryColor: .green,
+//            title: "Dentist Appointment",
+//            startTime: "4:00 PM",
+//            endTime: "5:00 PM",
+//            location: "Park Dental, Eagan",
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .normal,
+//            categoryColor: .moonBeige,
+//            title: "Generic Event",
+//            startTime: "12:00 PM",
+//            endTime: nil
+//        )
+//        .padding(.horizontal)
+//        
+//        EventCardView(
+//            style: .normal,
+//            categoryColor: .moonBeige,
+//            title: "Generic Event",
+//            startTime: nil,
+//            endTime: nil
+//        )
+//        .padding(.horizontal)
+//    }
+//    .padding()
+//    .background(Color.spaceGray)
+// }

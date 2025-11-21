@@ -20,13 +20,13 @@ struct PillButtonStyle: ButtonStyle {
         }
 }
 
-#Preview {
-    VStack(spacing: 20) {
-        Button("Pill Button") {}
-            .buttonStyle(PillButtonStyle(color: Color.moonBeige))
-        
-        
-    }
-    .padding()
-    .background(Color(.systemBackground))
-}
+//#Preview {
+//    VStack(spacing: 20) {
+//        Button("Pill Button") {}
+//            .buttonStyle(PillButtonStyle(color: Color.moonBeige))
+//        
+//        
+//    }
+//    .padding()
+//    .background(Color(.systemBackground))
+//}

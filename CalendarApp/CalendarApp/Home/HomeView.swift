@@ -209,6 +209,6 @@ struct EventCard: View {
     }
 }
 
-#Preview {
-    HomeView()
-}
+//#Preview {
+//    HomeView()
+//}
