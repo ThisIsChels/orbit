@@ -13,6 +13,6 @@ struct NovaView: View {
     }
 }
 
-#Preview {
-    NovaView()
-}
+//#Preview {
+//    NovaView()
+//}

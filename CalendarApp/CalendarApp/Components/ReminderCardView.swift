@@ -62,21 +62,21 @@ struct ReminderCardView: View {
     }
 }
 
-#Preview {
-    VStack(spacing: 20) {
-        ReminderCardView(
-            title: "Buy groceries",
-            isCompleted: .constant(false),
-            reminderTime: "5:00 PM",
-            categoryColor: Color.moonBeige
-        )
-        ReminderCardView(
-            title: "Finish assignment",
-            isCompleted: .constant(true),
-            reminderTime: nil,
-            categoryColor: Color.moonBeige
-        )
-    }
-    .padding()
-    .background(Color.black)
-}
+//#Preview {
+//    VStack(spacing: 20) {
+//        ReminderCardView(
+//            title: "Buy groceries",
+//            isCompleted: .constant(false),
+//            reminderTime: "5:00 PM",
+//            categoryColor: Color.moonBeige
+//        )
+//        ReminderCardView(
+//            title: "Finish assignment",
+//            isCompleted: .constant(true),
+//            reminderTime: nil,
+//            categoryColor: Color.moonBeige
+//        )
+//    }
+//    .padding()
+//    .background(Color.black)
+//}

@@ -21,7 +21,7 @@ extension Color {
         _ = scanner.scanString("#")
 
         var rgb: UInt64 = 0
-        scanner.scanHexInt64(&rgb)
+        _ = scanner.scanHexInt64(&rgb)
 
         let r = Double((rgb >> 16) & 0xFF) / 255.0
         let g = Double((rgb >> 8) & 0xFF) / 255.0
@@ -36,12 +36,10 @@ extension Color {
 struct AppTheme: ViewModifier {
     func body(content: Content) -> some View {
         content
-            // Default text & SF Symbols color
-            .foregroundStyle(Color.moonBeige)
-            // Accent/tint for buttons, toggles, TabView icons, etc.
+            // Accent & control tint
             .tint(Color.moonBeige)
-            // App background (use ignoresSafeArea at the root container)
-            .background(Color.spaceGray)
+            // Background applied to containers only, not every view
+            .background(Color.clear)
     }
 }
 
@@ -53,4 +51,11 @@ extension View {
     func appBackgroundToEdges() -> some View {
         self.background(Color.spaceGray).ignoresSafeArea()
     }
+    
+    /// Applies the standard deep gray background used throughout Orbit.
+    func orbitContainerBackground() -> some View {
+        self
+            .background(Color.spaceGray)
+    }
 }
+

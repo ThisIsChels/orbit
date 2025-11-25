@@ -8,12 +8,48 @@
 import SwiftUI
 
 struct NewItemView: View {
+    @Environment(\.dismiss) private var dismiss
     @State private var selectedView = "Event"
     let options = ["Event", "Reminder", "Task"]
     
     var body: some View {
         VStack {
-            // Close, New, Save
+            
+            HStack {
+                // Close button (left)
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(.moonBeige)
+                        .frame(width: 44, height: 44)
+                        .background(.black)
+                        .clipShape(Circle())
+                }
+
+                Spacer()
+
+                Text("New")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(.moonBeige)
+
+                Spacer()
+
+                // Save button (right)
+                Button {
+                    // save action
+                } label: {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(.black)
+                        .frame(width: 44, height: 44)
+                        .background(Color.moonBeige)
+                        .clipShape(Circle())
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
             
             HStack(spacing: -10) {
                 // TASKS button
@@ -73,13 +109,10 @@ struct NewItemView: View {
                 }
             }
             .frame(height: 44)
-            .background(Color.deepSpaceGray)
-            .overlay(
-                Capsule().stroke(Color.black, lineWidth: 1.5)
-            )
+            .background(Color.semiDeepSpaceGray)
             .clipShape(Capsule())
-            .padding()
-            .background(Color.spaceGray.ignoresSafeArea())
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
             
             ZStack {
                 if selectedView == "Event" {
@@ -96,11 +129,11 @@ struct NewItemView: View {
                 }
             }
         }
-        
-        Spacer()
+        .background(Color.spaceGray.ignoresSafeArea())
     }
 }
 
 #Preview {
     NewItemView()
+        .preferredColorScheme(.dark)
 }

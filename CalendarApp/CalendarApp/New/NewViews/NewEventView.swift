@@ -8,127 +8,72 @@
 import SwiftUI
 
 struct NewEventView: View {
+    @State private var title: String = ""
+    @State private var location: String = ""
+    @State private var isAllDay: Bool = false
+    @State private var startDate: Date = Date()
+    @State private var startTime: Date = Date()
+    @State private var endDate: Date = Date()
+    @State private var endTime: Date = Date()
+    @State private var travelTime: String = "None"
+    @State private var repeatOption: String = "Never"
+    @State private var categoryName: String = ""
+    @State private var selectedColor: Color = .white
+    @State private var displayOption: String = "Title"
+    @State private var isCreatingCategory = false
+    @State private var selectedCategoryName: String = "None"
+    let defaultCategories: [(name: String, color: Color)] = [
+        ("None", Color.moonBeige),
+        ("Work", .yellow),
+        ("Personal", .pink)
+    ]
+    @State private var alertOption: String = "None"
+    @State private var url: String = ""
+    @State private var notes: String = ""
+    
     var body: some View {
         ScrollView {
-            // Title + Location
-            VStack(alignment: .leading, spacing: 8) {
-                TextField("Title", text: .constant(""))
-                    .padding()
-                    .background(Color(.secondarySystemBackground))
-                    .cornerRadius(15)
+            VStack(spacing: 20) {
 
-                TextField("Location or Video Call", text: .constant(""))
-                    .padding()
-                    .background(Color(.secondarySystemBackground))
-                    .cornerRadius(15)
+                TitleSection(
+                    title: $title,
+                    location: $location,
+                    showLocationField: true
+                )
+
+                DateSection(
+                    isAllDay: $isAllDay,
+                    startDate: $startDate,
+                    startTime: $startTime,
+                    endDate: $endDate,
+                    endTime: $endTime,
+                )
+
+                CategorySection(
+                    isCreatingCategory: $isCreatingCategory,
+                    selectedCategoryName: $selectedCategoryName,
+                    selectedColor: $selectedColor,
+                    displayOption: $displayOption,
+                    categoryName: $categoryName
+                )
+
+                AlertSection(
+                    alertOption: $alertOption
+                )
+
+                URLandNotesSection(
+                    url: $url,
+                    notes: $notes
+                )
             }
-            .padding(.horizontal)
-
-
-            // All-day / Date section
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text("All-day")
-                    Spacer()
-                    Toggle("", isOn: .constant(false))
-                        .labelsHidden()
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        
-                        Text("Starts")
-                        Spacer()
-                        
-                        DatePicker("", selection: .constant(Date()), displayedComponents: .date)
-                            .labelsHidden()
-                        DatePicker("", selection: .constant(Date()), displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("Ends")
-                        Spacer()
-                        
-                        DatePicker("", selection: .constant(Date()), displayedComponents: .date)
-                            .labelsHidden()
-                        DatePicker("", selection: .constant(Date()), displayedComponents: .hourAndMinute)
-                            .labelsHidden()
-                    }
-                }
-
-                HStack {
-                    Text("Travel Time")
-                    Spacer()
-                    Menu("None") { }
-                }
-
-            }
-            .padding()
-            .background(Color(.secondarySystemBackground))
-            .cornerRadius(15)
-            .padding(.horizontal)
-
-
-            // Repeat
-            HStack {
-                Text("Repeat")
-                Spacer()
-                Menu("Never") { }
-            }
-            .padding()
-            .background(Color(.secondarySystemBackground))
-            .cornerRadius(15)
-            .padding(.horizontal)
-
-
-            // Category Section
-            VStack(alignment: .leading, spacing: 12) {
-
-                HStack {
-                    Text("Category")
-                    Spacer()
-                    Menu("New") { }
-                }
-
-                TextField("Category Name", text: .constant(""))
-                    .padding()
-                    .background(Color(.secondarySystemBackground))
-                    .cornerRadius(10)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Color")
-
-                    HStack(spacing: 14) {
-                        ForEach([
-                            Color.white, Color.purple, Color(.systemPink),
-                            Color.red, Color.orange, Color.yellow,
-                            Color.mint, Color.cyan, Color.green
-                        ], id: \.self) { color in
-                            Circle()
-                                .fill(color)
-                                .frame(width: 24, height: 24)
-                        }
-                    }
-                }
-
-                HStack {
-                    Text("Display")
-                    Spacer()
-                    Menu("Title") { }
-                }
-
-            }
-            .padding()
-            .background(Color(.secondarySystemBackground))
-            .cornerRadius(15)
-            .padding(.horizontal)
+            .padding(.top, 12)
         }
+        .background(Color.spaceGray)
     }
 }
 
-#Preview {
-    NewEventView()
-}
+//#Preview {
+//    NewEventView()
+//        .background(Color.spaceGray)
+//        .preferredColorScheme(.dark)
+//}
