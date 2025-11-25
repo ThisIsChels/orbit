@@ -29,6 +29,14 @@ struct KVKCalendarBridge: UIViewRepresentable {
         // Initialize a default style object for the calendar appearance
         var style = Style()
         style.timeSystem = .twelve // Use 12-hour time system for simplicity and user familiarity
+        
+        style.locale = Locale.current
+        style.timezone = TimeZone.current
+        style.startWeekDay = .sunday
+    
+        let currentDate = Date()
+        print("Calendar initializing with date: \(currentDate)")
+        print(" Current month should be: \(Calendar.current.component(.month, from: currentDate))")
 
         // Instantiate the calendar view with the given frame
         let calendarView = KVKCalendarView(frame: frame)
@@ -40,25 +48,31 @@ struct KVKCalendarBridge: UIViewRepresentable {
         calendarView.delegate = context.coordinator
         // Keep a weak reference to the calendarView in the coordinator for callbacks
         context.coordinator.calendarView = calendarView
-        // Set the initial calendar type (month/day/etc.) and date to display (defaults to today)
-        calendarView.set(type: type, date: Date())
+        
+        calendarView.set(type: type, date: currentDate)
+        
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            calendarView.set(type: type, date: currentDate)
+            calendarView.reloadData()
+        }
+        
         return calendarView
     }
 
     // Update the existing calendar view when SwiftUI state changes
     func updateUIView(_ uiView: KVKCalendarView, context: Context) {
-        // Update the calendar view's type and date, refreshing the display as needed
-        uiView.set(type: type, date: Date())
+        let currentDate = Date()
+        uiView.set(type: type, date: currentDate)
+        uiView.reloadData()
     }
 
     // Coordinator class acts as the data source and delegate for the KVKCalendarView,
     // handling event data and user interactions.
     final class Coordinator: NSObject, CalendarDataSource, CalendarDelegate {
-        // Weak reference to the calendar view to avoid retain cycles
         weak var calendarView: KVKCalendarView?
         
         // Provide events to display on the calendar.
-        // Here, a minimal single event is created for demonstration purposes.
         func eventsForCalendar(systemEvents: [EKEvent]) -> [Event] {
             var e = Event(ID: "demo-1")
             e.title = TextEvent(timeline: "Hello, Orbit 👋")
@@ -86,6 +100,10 @@ struct KVKCalendarBridge: UIViewRepresentable {
                 // Switch calendar to day view for the selected date
                 calendarView?.set(type: .day, date: date)
             }
+        }
+    
+        func didChangeView(_ type: CalendarType, frame: CGRect) {
+            print("📅 Calendar view changed to: \(type)")
         }
     }
 }
