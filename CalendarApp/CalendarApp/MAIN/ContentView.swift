@@ -26,14 +26,14 @@ struct ContentView: View {
                 }
                 Spacer()
                 CustomTabBar(selectedTab: $selectedTab)
-//                    .padding(.bottom, 20)
+                    .padding(.bottom, -10)
             }
             .background(Color.spaceGray.edgesIgnoringSafeArea(.all))
         }
     }
 }
 
-#Preview {
-    ContentView()
-        .preferredColorScheme(.dark)
-}
+//#Preview {
+//    ContentView()
+//        .preferredColorScheme(.dark)
+//}

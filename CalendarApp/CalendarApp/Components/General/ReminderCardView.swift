@@ -10,8 +10,11 @@ import SwiftUI
 struct ReminderCardView: View {
     var title: String
     @Binding var isCompleted: Bool
-    var reminderTime: String?   // Optional time (e.g., "5:00 PM")
+    var reminderTime: String?
     var categoryColor: Color
+
+    @State private var showDetails = false
+    @State private var isPressed = false
 
     var body: some View {
         HStack(spacing: 20) {
@@ -59,6 +62,16 @@ struct ReminderCardView: View {
             Capsule()
                 .stroke(Color.black, lineWidth: 1)
         )
+        .scaleEffect(isPressed ? 1.03 : 1.0)
+        .onTapGesture {
+            isPressed = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                isPressed = false
+                showDetails = true
+            }
+        }
+        .animation(.spring(response: 0.25, dampingFraction: 0.6), value: isPressed)
+        .sheet(isPresented: $showDetails) { ItemDetailsView() }
     }
 }
 

@@ -21,6 +21,9 @@ struct EventCardView: View {
     var endTime: String?
     var location: String?
     var notes: String?
+
+    @State private var showDetails = false
+    @State private var isPressed = false
     
     private var isExpandedAllDay: Bool {
         style == .allDay && (location != nil || notes != nil)
@@ -141,7 +144,17 @@ struct EventCardView: View {
                 }
             }
         )
+        .onTapGesture {
+            isPressed = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                isPressed = false
+                showDetails = true
+            }
+        }
+        .scaleEffect(isPressed ? 1.03 : 1.0)
+        .animation(.spring(response: 0.25, dampingFraction: 0.6), value: isPressed)
         .animation(.easeInOut, value: style)
+        .sheet(isPresented: $showDetails) { ItemDetailsView() }
     }
 }
 

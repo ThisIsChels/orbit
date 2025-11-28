@@ -136,6 +136,6 @@ struct CustomTabBar: View {
     }
 }
 
-#Preview {
-    CustomTabBar(selectedTab: .constant(0))
-}
+//#Preview {
+//    CustomTabBar(selectedTab: .constant(0))
+//}
