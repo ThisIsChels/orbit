@@ -60,8 +60,8 @@ struct DaySummaryView: View {
     }
 }
 
-#Preview {
-    DaySummaryView(selectedPage: .constant(1))
-        .background(Color.spaceGray)
-        .preferredColorScheme(ColorScheme.dark)
-}
+//#Preview {
+//    DaySummaryView(selectedPage: .constant(1))
+//        .background(Color.spaceGray)
+//        .preferredColorScheme(ColorScheme.dark)
+//}
