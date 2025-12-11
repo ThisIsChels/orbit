@@ -5,18 +5,17 @@
 //  Created by Chelsey LaPointe on 11/26/25.
 //
 
+
 import SwiftUI
 
 struct DaySummaryView: View {
     @Binding var selectedPage: Int
+    
+    // REAL counts passed from HomeView
+    let reminderCount: Int
+    let eventCount: Int
+    let taskCount: Int
 
-    // Temporary placeholder counts
-    let reminderCount: Int = 1
-    let eventCount: Int = 4
-    let taskCount: Int = 2
-
-    // You currently do not support dynamic pinned categories,
-    // so we just show exactly 3 placeholders.
     var body: some View {
         ZStack {
 
@@ -26,7 +25,7 @@ struct DaySummaryView: View {
                 .frame(width: 366, height: 366)
                 .offset(x: -120, y: -90)
 
-            // MARK: - Summary Circles
+            // MARK: - Summary Circles with REAL counts
             SummaryCountCircle(count: reminderCount, label: "Reminders", isSelected: selectedPage == 0)
                 .scaleEffect(selectedPage == 0 ? 1.2 : 1.0)
                 .animation(.spring(response: 0.3, dampingFraction: 0.6), value: selectedPage)
@@ -60,8 +59,16 @@ struct DaySummaryView: View {
     }
 }
 
-//#Preview {
-//    DaySummaryView(selectedPage: .constant(1))
-//        .background(Color.spaceGray)
-//        .preferredColorScheme(ColorScheme.dark)
-//}
+// REMOVE EVERYTHING BELOW THIS LINE - These structs already exist in other files
+// Keep only the DaySummaryView struct above
+
+#Preview {
+    DaySummaryView(
+        selectedPage: .constant(1),
+        reminderCount: 3,
+        eventCount: 5,
+        taskCount: 2
+    )
+    .background(Color.spaceGray)
+    .preferredColorScheme(.dark)
+}

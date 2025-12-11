@@ -5,16 +5,33 @@
 //  Created by Chelsey LaPointe on 11/3/25.
 //
 
+
 import SwiftUI
+import SwiftData
 
 @main
 struct CalendarAppApp: App {
+    var sharedModelContainer: ModelContainer = {
+        let schema = Schema([
+            CalendarEventData.self,
+            ReminderData.self,
+        ])
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+
+        do {
+            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+        } catch {
+            fatalError("Could not create ModelContainer: \(error)")
+        }
+    }()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()              // or HomeView / TabView
-                .applyAppTheme()       // ← sets text/icons + background defaults
-                .appBackgroundToEdges()// ← extends background under safe areas
-                .preferredColorScheme(.dark) // optional if you want dark UI
+            ContentView()
+                .applyAppTheme()
+                .appBackgroundToEdges()
+                .preferredColorScheme(.dark)
         }
+        .modelContainer(sharedModelContainer)
     }
 }

@@ -10,6 +10,7 @@ import SwiftUI
 import KVKCalendar
 import UIKit
 import EventKit
+import SwiftData
 
 // This struct bridges the UIKit-based KVKCalendarView into SwiftUI using UIViewRepresentable.
 // It allows embedding a UIKit calendar view inside SwiftUI views, managing its lifecycle and updates.
@@ -18,10 +19,11 @@ struct KVKCalendarBridge: UIViewRepresentable {
     let frame: CGRect
     // The calendar display type (month, week, day, etc.), defaulting to month view
     var type: CalendarType = .month
+    @Environment(\.modelContext) private var modelContext
 
     // Create and return the Coordinator instance which acts as delegate and data source for the calendar
     func makeCoordinator() -> Coordinator {
-        Coordinator()
+        Coordinator(modelContext: modelContext)
     }
 
     // Create and configure the KVKCalendarView UIKit view
@@ -71,15 +73,49 @@ struct KVKCalendarBridge: UIViewRepresentable {
     // handling event data and user interactions.
     final class Coordinator: NSObject, CalendarDataSource, CalendarDelegate {
         weak var calendarView: KVKCalendarView?
+        private let modelContext: ModelContext
+        private var databaseEvents: [Event] = []
+        
+        init(modelContext: ModelContext) {
+            self.modelContext = modelContext
+            super.init()
+            loadEventsFromDatabase()
+        }
+        
+        // Load events from SwiftData database
+        func loadEventsFromDatabase() {
+            let descriptor = FetchDescriptor<CalendarEventData>(
+                sortBy: [SortDescriptor(\.startDate)]
+            )
+            
+            do {
+                let storedEvents = try modelContext.fetch(descriptor)
+                databaseEvents = storedEvents.map { eventData in
+                    var kvkEvent = Event(ID: eventData.id)
+                    kvkEvent.title = TextEvent(timeline: eventData.title)
+                    kvkEvent.start = eventData.startDate
+                    kvkEvent.end = eventData.endDate
+                    kvkEvent.color = Event.Color(UIColor(Color.fromHex(eventData.colorHex)))
+                    return kvkEvent
+                }
+                print("📅 Loaded \(databaseEvents.count) events from database")
+            } catch {
+                print("Error loading events from database: \(error)")
+            }
+        }
         
         // Provide events to display on the calendar.
         func eventsForCalendar(systemEvents: [EKEvent]) -> [Event] {
-            var e = Event(ID: "demo-1")
-            e.title = TextEvent(timeline: "Hello, Orbit 👋")
-            e.start = Date()
-            e.end = Date().addingTimeInterval(60 * 60) // 1 hour duration
-            e.color = Event.Color(UIColor.systemBlue) // Event color styling
-            return [e]
+            // Return events from database + demo event
+            if databaseEvents.isEmpty {
+                var demoEvent = Event(ID: "demo-1")
+                demoEvent.title = TextEvent(timeline: "Hello, Orbit 👋")
+                demoEvent.start = Date()
+                demoEvent.end = Date().addingTimeInterval(60 * 60)
+                demoEvent.color = Event.Color(UIColor.systemBlue)
+                return [demoEvent]
+            }
+            return databaseEvents
         }
         
         // Called when the user selects one or more dates on the calendar.

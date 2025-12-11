@@ -6,17 +6,35 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct NewItemView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    
     @State private var selectedView = "Event"
     let options = ["Event", "Reminder", "Task"]
     
+    // Event data
+    @State private var eventTitle: String = ""
+    @State private var eventLocation: String = ""
+    @State private var isAllDay: Bool = false
+    @State private var eventStartDate: Date = Date()
+    @State private var eventEndDate: Date = Date().addingTimeInterval(3600)
+    @State private var eventColorHex: String = "#3498db" // Default blue
+    @State private var eventNotes: String = ""
+    
+    // Reminder data
+    @State private var reminderTitle: String = ""
+    @State private var reminderDate: Date = Date().addingTimeInterval(3600)
+    @State private var reminderNotes: String = ""
+    @State private var reminderPriority: String = "None"
+    @State private var reminderCategoryName: String = "None"
+    
     var body: some View {
         VStack {
-            
             HStack {
-                // Close button (left)
+                // Close button (left) - FUNCTIONAL
                 Button {
                     dismiss()
                 } label: {
@@ -36,9 +54,9 @@ struct NewItemView: View {
 
                 Spacer()
 
-                // Save button (right)
+                // Save button (right) - NOW FUNCTIONAL
                 Button {
-                    // save action
+                    saveToDatabase()
                 } label: {
                     Image(systemName: "checkmark")
                         .font(.system(size: 18, weight: .bold))
@@ -52,7 +70,7 @@ struct NewItemView: View {
             .padding(.top, 20)
             
             HStack(spacing: -10) {
-                // TASKS button
+                // EVENT button
                 Button {
                     withAnimation(.easeInOut(duration: 0.20)) {
                         selectedView = "Event"
@@ -71,7 +89,7 @@ struct NewItemView: View {
                         .padding(6)
                 }
                 
-                // REMINDERS button
+                // REMINDER button
                 Button {
                     withAnimation(.easeInOut(duration: 0.20)) {
                         selectedView = "Reminder"
@@ -90,6 +108,7 @@ struct NewItemView: View {
                         .padding(6)
                 }
                 
+                // TASK button
                 Button {
                     withAnimation(.easeInOut(duration: 0.20)) {
                         selectedView = "Task"
@@ -116,12 +135,30 @@ struct NewItemView: View {
             
             ZStack {
                 if selectedView == "Event" {
-                    NewEventView()
-                        .transition(.move(edge: .leading))
+                    NewEventView(
+                        title: $eventTitle,
+                        location: $eventLocation,
+                        isAllDay: $isAllDay,
+                        startDate: $eventStartDate,
+                        endDate: $eventEndDate,
+                        notes: $eventNotes,
+                        selectedColor: Binding(
+                            get: { Color.fromHex(eventColorHex) },
+                            set: { newColor in
+                                eventColorHex = newColor.toHex() ?? "#3498db"
+                            }
+                        )
+                    )
+                    .transition(.move(edge: .leading))
                 }
                 if selectedView == "Reminder" {
-                    NewReminderView()
-                        .transition(.move(edge: .trailing))
+                    NewReminderView(
+                        title: $reminderTitle,
+                        notifyDate: $reminderDate,
+                        notes: $reminderNotes,
+                        priority: $reminderPriority
+                    )
+                    .transition(.move(edge: .trailing))
                 }
                 if selectedView == "Task" {
                     NewTaskView()
@@ -130,6 +167,79 @@ struct NewItemView: View {
             }
         }
         .background(Color.spaceGray.ignoresSafeArea())
+    }
+    
+    private func saveToDatabase() {
+        switch selectedView {
+        case "Event":
+            saveEventToDatabase()
+        case "Reminder":
+            saveReminderToDatabase()
+        default:
+            break
+        }
+        dismiss()
+    }
+    
+    private func saveEventToDatabase() {
+        // Use the actual values from the form
+        let newEvent = CalendarEventData(
+            title: eventTitle.isEmpty ? "Untitled Event" : eventTitle,
+            startDate: eventStartDate,
+            endDate: eventEndDate,
+            allDay: isAllDay,
+            location: eventLocation.isEmpty ? nil : eventLocation,
+            notes: eventNotes.isEmpty ? nil : eventNotes,
+            colorHex: eventColorHex
+        )
+        
+        modelContext.insert(newEvent)
+        
+        do {
+            try modelContext.save()
+            print("✅ Event '\(eventTitle)' saved to database")
+        } catch {
+            print("❌ Error saving event: \(error)")
+        }
+    }
+    
+    private func saveReminderToDatabase() {
+        // Use the actual values from the form
+        let newReminder = ReminderData(
+            title: reminderTitle.isEmpty ? "Untitled Reminder" : reminderTitle,
+            reminderDate: reminderDate,
+            notes: reminderNotes.isEmpty ? nil : reminderNotes,
+            priority: reminderPriority,
+            categoryName: reminderCategoryName
+        )
+        
+        modelContext.insert(newReminder)
+        
+        do {
+            try modelContext.save()
+            print("✅ Reminder '\(reminderTitle)' saved to database")
+        } catch {
+            print("❌ Error saving reminder: \(error)")
+        }
+    }
+}
+
+// Add Color extension to convert to hex (if not already in your project)
+extension Color {
+    func toHex() -> String? {
+        let uiColor = UIColor(self)
+        guard let components = uiColor.cgColor.components, components.count >= 3 else {
+            return nil
+        }
+        
+        let r = Float(components[0])
+        let g = Float(components[1])
+        let b = Float(components[2])
+        
+        return String(format: "#%02lX%02lX%02lX",
+                      lroundf(r * 255),
+                      lroundf(g * 255),
+                      lroundf(b * 255))
     }
 }
 
