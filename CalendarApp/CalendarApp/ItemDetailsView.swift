@@ -13,6 +13,6 @@ struct ItemDetailsView: View {
     }
 }
 
-#Preview {
-    ItemDetailsView()
-}
+//#Preview {
+//    ItemDetailsView()
+//}

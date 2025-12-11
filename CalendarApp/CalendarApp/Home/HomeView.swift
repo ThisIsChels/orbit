@@ -95,18 +95,19 @@ struct HomeView: View {
                     // MARK: - Tasks Page (Right)
                     ScrollView {
                         VStack(spacing: 12) {
-                            ReminderCardView(
-                                title: "TASK",
-                                isCompleted: .constant(true),
-                                reminderTime: nil,
-                                categoryColor: Color.moonBeige
+                            TaskCardView(
+                                accentColor: .pink,
+                                title: "Assignment 2",
+                                dueTime: "11:59 PM",
+                                statusText: "In progress",
+                                noteText: "Submit via Moodle",
                             )
                             
-                            ReminderCardView(
-                                title: "TASK",
-                                isCompleted: .constant(true),
-                                reminderTime: nil,
-                                categoryColor: Color.moonBeige
+                            TaskCardView(
+                                accentColor: .yellow,
+                                title: "Final Exam",
+                                dueTime: "11:59 PM",
+                                statusText: "Not started"
                             )
                         }
                         .padding(.top, 10)

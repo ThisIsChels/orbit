@@ -133,7 +133,7 @@ struct NewItemView: View {
     }
 }
 
-//#Preview {
-//    NewItemView()
-//        .preferredColorScheme(.dark)
-//}
+#Preview {
+    NewItemView()
+        .preferredColorScheme(.dark)
+}
