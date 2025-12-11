@@ -44,24 +44,24 @@ struct LargePillButton: View {
     }
 }
 
-#Preview {
-    VStack(spacing: 20) {
-        // Light pill (like "Chelsey LaPointe")
-        LargePillButton(
-            title: "Chelsey LaPointe",
-            description: "Name, Birthday",
-            backgroundColor: .moonBeige,
-            foregroundColor: .spaceGray
-        ) {}
-
-        // Dark pill (like "Appearance")
-        LargePillButton(
-            title: "Appearance",
-            description: nil,
-            backgroundColor: .deepSpaceGray,
-            foregroundColor: .moonBeige
-        ) {}
-    }
-    .padding()
-    .preferredColorScheme(ColorScheme.dark)
-}
+//#Preview {
+//    VStack(spacing: 20) {
+//        // Light pill (like "Chelsey LaPointe")
+//        LargePillButton(
+//            title: "Chelsey LaPointe",
+//            description: "Name, Birthday",
+//            backgroundColor: .moonBeige,
+//            foregroundColor: .spaceGray
+//        ) {}
+//
+//        // Dark pill (like "Appearance")
+//        LargePillButton(
+//            title: "Appearance",
+//            description: nil,
+//            backgroundColor: .deepSpaceGray,
+//            foregroundColor: .moonBeige
+//        ) {}
+//    }
+//    .padding()
+//    .preferredColorScheme(ColorScheme.dark)
+//}

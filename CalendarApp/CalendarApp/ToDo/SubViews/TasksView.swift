@@ -32,9 +32,35 @@ struct TasksView: View {
             // List of tasks
             ScrollView {
                 VStack(spacing: 10) {
-                    Text("Task 1")
-                    Text("Task 2")
-                    Text("Task 3")
+                    // today
+                    Text(Date.now, format: .dateTime.month().day().weekday())
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(Color.moonBeige)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 4)
+                    
+                    TaskCardView(
+                        accentColor: .blue,
+                        title: "Assignment 2",
+                        dueTime: "11:59 PM",
+                        statusText: "In progress",
+                        noteText: "Submit via Moodle",
+                    )
+                    
+                    // tomorrow
+                    Text(Calendar.current.date(byAdding: .day, value: 1, to: Date())!, format: .dateTime.month().day().weekday())
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(Color.moonBeige)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 4)
+                    
+                    TaskCardView(
+                        accentColor: .orange,
+                        title: "Final Exam",
+                        dueTime: "11:59 PM",
+                        statusText: "Not started"
+                    )
+                    
                 }
             }
             .foregroundColor(Color.moonBeige)
