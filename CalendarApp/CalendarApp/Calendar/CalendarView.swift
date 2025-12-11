@@ -18,6 +18,7 @@ struct CalendarView: View {
     }
 }
 
-//#Preview {
-//    CalendarView()
-//}
+#Preview {
+    CalendarView()
+        .preferredColorScheme(.dark)
+}
